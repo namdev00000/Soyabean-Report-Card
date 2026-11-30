@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="mr" data-theme-pref="system" data-resolved-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>सोयाबीन पीक वार्षिक उत्पन्न रिपोर्ट कार्ड | Soybean Annual Crop Income Report Card</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+  <!-- Minimalistic Welcome Landing Screen (Shown by default on open) -->
+  <section class="welcome-screen no-print" id="welcome-screen" aria-label="Welcome">
+    <div class="welcome-top-bar">
+      <div class="segmented-control" role="group" aria-label="Language switcher">
+        <button type="button" class="segmented-btn active" data-lang-btn="mr">मराठी</button>
+        <button type="button" class="segmented-btn" data-lang-btn="en">EN</button>
+      </div>
+      <div class="segmented-control" role="group" aria-label="Theme switcher">
+        <button type="button" class="segmented-btn active" data-theme-btn="system" id="welcome-theme-system"></button>
+        <button type="button" class="segmented-btn" data-theme-btn="light" id="welcome-theme-light"></button>
+        <button type="button" class="segmented-btn" data-theme-btn="dark" id="welcome-theme-dark"></button>
+      </div>
+    </div>
+
+    <div class="welcome-hero">
+      <div class="welcome-emblem" id="welcome-emblem-slot" aria-hidden="true"></div>
+      <h1 class="welcome-title" data-i18n="appTitle">सोयाबीन पीक वार्षिक उत्पन्न रिपोर्ट कार्ड</h1>
+      <p class="welcome-subtitle" data-i18n="welcomeSubtitle">महाराष्ट्रातील शेतकऱ्यांसाठी खरीप सोयाबीन व्यवस्थापन, खर्च आणि वार्षिक उत्पन्न नोंदवही</p>
+
+      <div class="welcome-features" id="welcome-features"></div>
+
+      <button type="button" id="welcome-start-btn" class="btn btn-primary welcome-cta">
+        <span data-i18n="welcomeStartBtn">रिपोर्ट कार्ड सुरू करा</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <footer class="welcome-footer">
+      <span class="heart-dot" aria-hidden="true">♥</span>
+      <span>Made by Namdev Tokale</span>
+    </footer>
+  </section>
+
+  <div class="app-shell no-print" id="app-shell" hidden>
+    <!-- Top Header -->
+    <header class="top-bar no-print">
+      <button type="button" class="top-bar__brand brand-home-btn" id="go-welcome-btn" title="मुख्य स्वागत पृष्ठावर जा">
+        <div class="brand-badge" id="brand-icon-slot" aria-hidden="true"></div>
+        <div class="brand-text">
+          <h1 class="brand-title" data-i18n="appTitle">सोयाबीन पीक वार्षिक उत्पन्न रिपोर्ट कार्ड</h1>
+          <span class="brand-subtitle" data-i18n="appSubtitle">खरीप हंगाम (जून – ऑक्टोबर)</span>
+        </div>
+      </button>
+
+      <div class="top-bar__controls">
+        <!-- Season / Crop Registry Switcher + Manage Icon -->
+        <div class="season-control">
+          <label for="season-select" class="sr-only" data-i18n="selectSeason">हंगाम / शेत निवडा</label>
+          <select id="season-select" class="control-select" aria-label="Season selector"></select>
+          <button type="button" id="open-seasons-btn" class="icon-btn" title="Add or Delete Crop Registries" aria-label="Add or Delete Crop Registries"></button>
+        </div>
+
+        <!-- Language Switcher (Default: Marathi) -->
+        <div class="segmented-control" role="group" aria-label="Language switcher">
+          <button type="button" class="segmented-btn active" data-lang-btn="mr">मराठी</button>
+          <button type="button" class="segmented-btn" data-lang-btn="en">EN</button>
+        </div>
+
+        <!-- Theme Switcher (Default: System IST) -->
+        <div class="theme-control">
+          <div class="segmented-control" role="group" aria-label="Theme switcher">
+            <button type="button" class="segmented-btn active" data-theme-btn="system" id="theme-btn-system"></button>
+            <button type="button" class="segmented-btn" data-theme-btn="light" id="theme-btn-light"></button>
+            <button type="button" class="segmented-btn" data-theme-btn="dark" id="theme-btn-dark"></button>
+          </div>
+        </div>
+
+        <!-- Data Backup Button (Right Corner) -->
+        <button type="button" id="open-backup-btn" class="backup-corner-btn" title="Data Backup (JSON)" aria-label="Data Backup (JSON)"></button>
+      </div>
+    </header>
+
+    <!-- Main Body Layout -->
+    <div class="app-body">
+      <!-- PC Sidebar Navigation -->
+      <aside class="sidebar no-print" aria-label="Primary Navigation">
+        <div class="sidebar-top-row">
+          <button type="button" id="sidebar-toggle-btn" class="sidebar-toggle-btn" aria-expanded="true" title="Collapse sidebar">
+            <span id="sidebar-toggle-icon"></span>
+            <span class="sidebar-toggle-label" data-i18n="sidebarCollapse">मेनू लपवा</span>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebar-nav"></nav>
+
+        <div class="sidebar-summary" id="sidebar-summary">
+          <div class="sidebar-summary__header">
+            <span data-i18n="quickSummary">हंगाम सारांश</span>
+            <span class="save-badge" id="save-status-badge" data-i18n="savedLabel">जतन केले</span>
+          </div>
+          <div class="summary-metric">
+            <span class="summary-metric__label" data-i18n="checklistProgress">चेकलिस्ट प्रगती</span>
+            <strong class="summary-metric__val" id="sidebar-checklist-stat">0 / 32</strong>
+          </div>
+          <div class="summary-metric">
+            <span class="summary-metric__label" data-i18n="totalExpenseA">एकूण खर्च (A)</span>
+            <strong class="summary-metric__val" id="sidebar-expense-a">₹0</strong>
+          </div>
+          <div class="summary-metric">
+            <span class="summary-metric__label" data-i18n="totalBenefitB">एकूण उत्पन्न व लाभ (B)</span>
+            <strong class="summary-metric__val text-success" id="sidebar-benefit-b">₹0</strong>
+          </div>
+          <div class="summary-metric summary-metric--highlight">
+            <span class="summary-metric__label" data-i18n="netProfitLoss">निव्वळ नफा / तोटा (B – A)</span>
+            <strong class="summary-metric__val" id="sidebar-net-expense">₹0</strong>
+          </div>
+        </div>
+
+        <footer class="sidebar-footer">
+          <span class="heart-dot" aria-hidden="true">♥</span>
+          <span>Made by Namdev Tokale</span>
+        </footer>
+      </aside>
+
+      <!-- Active Module Workspace -->
+      <main class="main-content no-print" id="main-content">
+        <!-- Module 1: Farmer & Farm Details -->
+        <section class="view-panel active" id="view-farmer" data-view="farmer"></section>
+
+        <!-- Module 2: Soybean Management Checklist -->
+        <section class="view-panel" id="view-checklist" data-view="checklist"></section>
+
+        <!-- Module 3: Crop Schedule & Action Log -->
+        <section class="view-panel" id="view-schedule" data-view="schedule"></section>
+
+        <!-- Module 4: Kharif Expense Report Card -->
+        <section class="view-panel" id="view-expense" data-view="expense"></section>
+
+        <!-- Module 5: Situation-Based Risk & Action Guide -->
+        <section class="view-panel" id="view-risk" data-view="risk"></section>
+
+        <footer class="mobile-footer">
+          <span>Made by Namdev Tokale</span>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav no-print" id="bottom-nav" aria-label="Mobile Navigation"></nav>
+  </div>
+
+  <!-- Crop Registry Manager Modal (Add / Switch / Duplicate / Delete) -->
+  <div class="modal-backdrop no-print" id="season-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title" data-i18n="manageSeasonsTitle">हंगाम व शेत नोंदी व्यवस्थापन</h2>
+        <button type="button" class="icon-btn" id="close-season-modal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="season-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Data Backup Modal (JSON Export / Import) -->
+  <div class="modal-backdrop no-print" id="backup-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="backup-modal-title">
+      <div class="modal-header">
+        <h2 id="backup-modal-title" data-i18n="backupTitle">डेटा बॅकअप (JSON)</h2>
+        <button type="button" class="icon-btn" id="close-backup-modal" aria-label="Close backup modal">✕</button>
+      </div>
+      <div class="modal-body" id="backup-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Delete Registry Confirmation Popup -->
+  <div class="modal-backdrop no-print" id="confirm-modal" hidden>
+    <div class="modal-card" style="max-width:420px;" role="alertdialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+      <div class="modal-header">
+        <h2 id="confirm-modal-title" data-i18n="confirmDeleteTitle">नोंद हटवायची का?</h2>
+        <button type="button" class="icon-btn" id="close-confirm-modal" aria-label="Close confirmation">✕</button>
+      </div>
+      <div class="modal-body" id="confirm-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast no-print" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Print-only Container -->
+  <div id="print-area" class="print-only"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

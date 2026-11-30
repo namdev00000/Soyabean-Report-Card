@@ -1,0 +1,184 @@
+/* ==========================================================================
+   Print Stylesheet: Pure White Ink-Friendly A4 Report Card
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+
+  .no-print,
+  .welcome-screen,
+  #app-shell,
+  .modal-backdrop,
+  .toast {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .print-banner {
+    background-color: #14532D !important;
+    color: #FFFFFF !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    border-radius: 10px;
+    padding: 10px 16px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  .print-banner h1,
+  .print-banner h2 {
+    margin: 0 0 3px;
+    font-size: 14.5pt;
+    color: #FFFFFF !important;
+  }
+
+  .print-banner p {
+    margin: 0;
+    font-size: 9.2pt;
+    color: #E2E8F0 !important;
+  }
+
+  .print-farmer-strip {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px 14px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    font-size: 9.2pt;
+    page-break-inside: avoid;
+  }
+
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 8px;
+    font-size: 9.2pt;
+  }
+
+  .print-table th,
+  .print-table td {
+    border: 1px solid #CBD5E1;
+    padding: 4.5px 8px;
+    text-align: left;
+  }
+
+  .print-table tr {
+    page-break-inside: avoid;
+  }
+
+  .print-table th {
+    background-color: #F1F5F9 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-weight: 700;
+  }
+
+  .print-table tr.summary td {
+    background-color: #F8FAFC !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-weight: 700;
+  }
+
+  .print-table tr.net td {
+    background-color: #DCFCE7 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-weight: 800;
+  }
+
+  .print-table tr.loss td {
+    background-color: #FEE2E2 !important;
+    color: #B91C1C !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-weight: 800;
+  }
+
+  .print-box {
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+  }
+
+  .print-page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .print-notes-area {
+    min-height: 90px;
+  }
+
+  .print-signatures {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-top: 26px;
+    padding: 0 6px;
+    page-break-inside: avoid;
+    font-size: 9.2pt;
+    color: #0F172A;
+  }
+
+  .print-sig-col {
+    width: 44%;
+  }
+
+  .print-sig-col--right {
+    text-align: right;
+    margin-left: auto;
+  }
+
+  .print-sig-line {
+    border-top: 1px solid #334155;
+    padding-top: 5px;
+    margin-top: 24px;
+    font-weight: 700;
+  }
+
+  .print-sig-sub {
+    margin-top: 3px;
+    font-size: 8.6pt;
+    color: #475569;
+  }
+
+  .print-footer {
+    margin-top: 16px;
+    padding-top: 8px;
+    border-top: 1px solid #16A34A;
+    text-align: right;
+    font-size: 9.5pt;
+    color: #334155;
+  }
+}
