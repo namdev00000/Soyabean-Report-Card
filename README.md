@@ -168,5 +168,5 @@ Contributions from developers, agronomists, and Marathi/regional translators are
 
 ## Author & License
 
-- **Author**: Namdev Tokale
+- **Author**: Namdev Tokale with the help of Google Antigravity and Gemini 4 hydrogen high.
 - **License**: Released under the **MIT License** — free to use, modify, and distribute for personal, educational, and agricultural community projects.
